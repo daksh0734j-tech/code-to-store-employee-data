@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+struct employee {
+    char  emp_name[50];
+    int   emp_id;
+    float emp_salary;
+    int   emp_age;
+};
+
+int main() {
+    struct employee emp[50];
+    int n, i;
+
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("\nEmployee %d\n", i + 1);
+        printf("Name   : ");
+        scanf(" %49[^\n]", emp[i].emp_name);
+        printf("ID     : ");
+        scanf("%d", &emp[i].emp_id);
+        printf("Salary : ");
+        scanf("%f", &emp[i].emp_salary);
+        printf("Age    : ");
+        scanf("%d", &emp[i].emp_age);
+    }
+
+    printf("\n%-20s %-10s %-12s %-5s\n", "Name", "ID", "Salary", "Age");
+    printf("----------------------------------------------------\n");
+    for (i = 0; i < n; i++) {
+        printf("%-20s %-10d %-12.2f %-5d\n",
+               emp[i].emp_name, emp[i].emp_id,
+               emp[i].emp_salary, emp[i].emp_age);
+    }
+
+    return 0;
+}
